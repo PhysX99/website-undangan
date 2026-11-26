@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Undangan — Katalog Desain & Order WhatsApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" id="brandLink">
+        <div class="brand-mark" id="brandMark">AU</div>
+        <div class="brand-text">
+          <span class="brand-name" id="brandNameDisplay">Atelier Undangan</span>
+          <span class="brand-tagline" id="brandTaglineDisplay">Katalog Undangan Cetak & Digital</span>
+        </div>
+      </a>
+
+      <nav class="nav-actions" aria-label="Menu Utama">
+        <button type="button" class="nav-btn nav-btn-ghost active" id="navCatalogBtn">
+          <span>Katalog</span>
+        </button>
+
+        <button type="button" class="nav-btn nav-btn-accent" id="navAddBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>Tambah Katalog</span>
+        </button>
+
+        <button type="button" class="nav-btn nav-btn-outline" id="navAdminBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span id="navAdminText">Login Admin</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Admin Status Bar (Visible when logged in) -->
+  <div class="admin-bar hidden" id="adminBar">
+    <div class="container admin-bar-inner">
+      <div class="admin-bar-status">
+        <span class="status-dot"></span>
+        <span>Mode Admin Aktif (<strong id="adminUserLabel">admin</strong>)</span>
+        <span class="admin-bar-divider">•</span>
+        <span id="adminTotalCount">0 Katalog</span>
+      </div>
+      <div class="admin-bar-actions">
+        <button type="button" class="btn btn-xs btn-light" id="barManageBtn">Kelola Katalog</button>
+        <button type="button" class="btn btn-xs btn-light" id="barSettingsBtn">Pengaturan WA & Toko</button>
+        <button type="button" class="btn btn-xs btn-danger-outline" id="barLogoutBtn">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content: Public Catalog View -->
+  <main id="publicCatalogView">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Koleksi Terbaru & Custom Desain</span>
+          <h1 class="hero-title" id="heroTitleDisplay">Temukan Desain Undangan Impian untuk Hari Spesial Anda</h1>
+          <p class="hero-subtitle" id="heroSubtitleDisplay">
+            Jelajahi galeri mockup lengkap dengan pilihan paket harga transparan. Pilih desain favorit dan langsung pesan melalui WhatsApp dalam satu klik.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#katalogGridSection" class="btn btn-primary">Lihat Semua Katalog</a>
+            <button type="button" class="btn btn-whatsapp" id="heroConsultWaBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.19-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.24-8.25m-3.42 4.41c-.2 0-.52.08-.79.38-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.09 3.2 5.08 4.48.71.3 1.27.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51z"/></svg>
+              <span>Konsultasi via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <strong id="statTotalDesigns">0</strong>
+            <span>Desain Tersedia</span>
+          </div>
+          <div class="stat-pill">
+            <strong id="statStartPrice">Rp 0</strong>
+            <span>Mulai Dari</span>
+          </div>
+          <div class="stat-pill">
+            <strong>Fast</strong>
+            <span>Order via WA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter & Sort Toolbar -->
+    <section class="catalog-toolbar-section" id="katalogGridSection">
+      <div class="container">
+        <div class="toolbar-card">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="searchInput" placeholder="Cari nama undangan, kode (mis. UND-001), bahan, atau tema..." />
+          </div>
+
+          <div class="toolbar-controls">
+            <select id="sortSelect" class="form-select" aria-label="Urutkan katalog">
+              <option value="newest">Terbaru</option>
+              <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+              <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+              <option value="name-asc">Nama: A - Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Chips -->
+        <div class="category-chips" id="categoryChips" role="tablist" aria-label="Filter kategori">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Grid -->
+    <section class="catalog-grid-section">
+      <div class="container">
+        <div class="catalog-meta-row">
+          <p class="results-count" id="resultsCountText">Menampilkan semua desain</p>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="catalogEmptyState">
+          <div class="empty-icon">✉</div>
+          <h3>Belum ada undangan yang cocok</h3>
+          <p>Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+          <button type="button" class="btn btn-outline" id="resetFilterBtn">Tampilkan Semua</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Dashboard View (Hidden unless opened while logged in) -->
+  <section class="admin-dashboard hidden" id="adminDashboardView">
+    <div class="container">
+      <div class="admin-header">
+        <div>
+          <span class="badge badge-gold">Panel Admin</span>
+          <h2>Manajemen Katalog & Pengaturan Toko</h2>
+          <p>Tambah, edit harga, perbarui mockup, atau kelola tautan WhatsApp toko Anda.</p>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn btn-outline" id="backToCatalogBtn">← Lihat Katalog Publik</button>
+          <button type="button" class="btn btn-primary" id="adminAddNewBtn">+ Tambah Katalog Baru</button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-tab="items">Daftar Katalog</button>
+        <button type="button" class="admin-tab" data-tab="settings">Pengaturan WA & Toko</button>
+        <button type="button" class="admin-tab" data-tab="backup">Backup & Keamanan</button>
+      </div>
+
+      <!-- Tab 1: Catalog Management Table -->
+      <div class="admin-tab-panel active" id="tabPanelItems">
+        <div class="admin-filter-row">
+          <input type="search" id="adminSearchInput" class="form-input" placeholder="Cari di daftar admin..." />
+          <select id="adminCategoryFilter" class="form-select">
+            <option value="all">Semua Kategori</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Mockup</th>
+                <th>Kode & Nama Desain</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Status</th>
+                <th class="text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Store & WhatsApp Settings -->
+      <div class="admin-tab-panel hidden" id="tabPanelSettings">
+        <form id="storeSettingsForm" class="settings-card">
+          <h3>Identitas Toko & Koneksi WhatsApp</h3>
+          <p class="form-hint-top">Pengaturan ini otomatis berlaku untuk seluruh tombol Order WhatsApp di katalog.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="settingBrandName">Nama Toko / Percetakan</label>
+              <input type="text" id="settingBrandName" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="settingTagline">Tagline Singkat</label>
+              <input type="text" id="settingTagline" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label for="settingWaNumber">Nomor WhatsApp Admin (Format: 628...)</label>
+              <input type="text" id="settingWaNumber" class="form-input" placeholder="6281234567890" required />
+              <small class="form-help">Awali dengan kode negara 62 (tanpa tanda + atau 0 di depan).</small>
+            </div>
+            <div class="form-group">
+              <label for="settingHeroTitle">Judul Hero Halaman Utama</label>
+              <input type="text" id="settingHeroTitle" class="form-input" />
+            </div>
+            <div class="form-group full-width">
+              <label for="settingHeroSubtitle">Deskripsi Hero Halaman Utama</label>
+              <textarea id="settingHeroSubtitle" class="form-textarea" rows="2"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label for="settingWaTemplate">Template Pesan Order WhatsApp</label>
+              <textarea id="settingWaTemplate" class="form-textarea" rows="5"></textarea>
+              <small class="form-help">
+                Variabel otomatis: <code>{nama}</code>, <code>{kode}</code>, <code>{paket}</code>, <code>{jumlah}</code>, <code>{harga}</code>, <code>{pemesan}</code>, <code>{catatan}</code>
+              </small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 3: Backup, Restore & Password -->
+      <div class="admin-tab-panel hidden" id="tabPanelBackup">
+        <div class="backup-grid">
+          <div class="settings-card">
+            <h3>Ubah Akun & Password Admin</h3>
+            <p class="form-hint-top">Amankan akses edit katalog dengan password Anda sendiri.</p>
+            <form id="changePasswordForm">
+              <div class="form-group">
+                <label for="newAdminUsername">Username Admin</label>
+                <input type="text" id="newAdminUsername" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label for="currentAdminPassword">Password Saat Ini</label>
+                <input type="password" id="currentAdminPassword" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label for="newAdminPassword">Password Baru</label>
+                <input type="password" id="newAdminPassword" class="form-input" minlength="4" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Perbarui Login Admin</button>
+            </form>
+          </div>
+
+          <div class="settings-card">
+            <h3>Backup & Restore Data Katalog</h3>
+            <p class="form-hint-top">
+              Simpan seluruh data katalog, foto mockup, dan pengaturan ke file <code>.json</code> agar aman atau mudah dipindahkan ke perangkat lain.
+            </p>
+            <div class="backup-actions">
+              <button type="button" class="btn btn-outline" id="exportDataBtn">⬇ Download Backup (.json)</button>
+              <label class="btn btn-outline file-upload-btn">
+                ⬆ Restore dari File Backup
+                <input type="file" id="importDataInput" accept=".json,application/json" hidden />
+              </label>
+              <hr class="divider" />
+              <button type="button" class="btn btn-danger-outline" id="resetSampleBtn">Reset ke Katalog Contoh Bawaan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerBrandName">Atelier Undangan</strong>
+        <p class="footer-note">Katalog Desain Undangan Lengkap • Terhubung Langsung ke WhatsApp</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="text-link" id="footerAdminLink">Portal Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: Product Detail & WhatsApp Order -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal modal-lg">
+      <button type="button" class="modal-close" data-close="detailModal" aria-label="Tutup">✕</button>
+      <div class="detail-layout">
+        <!-- Left: Mockup Gallery -->
+        <div class="detail-gallery">
+          <div class="detail-main-image-wrap">
+            <img id="detailMainImg" src="" alt="Preview Mockup Undangan" />
+            <button type="button" class="zoom-hint-btn" id="detailZoomBtn" title="Perbesar Mockup">🔍 Perbesar</button>
+          </div>
+          <div class="detail-thumbs" id="detailThumbs">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Right: Info & WA Order Builder -->
+        <div class="detail-info">
+          <div class="detail-badges" id="detailBadges"></div>
+          <span class="detail-code" id="detailCode">UND-001</span>
+          <h2 class="detail-title" id="detailModalTitle">Nama Undangan</h2>
+
+          <div class="detail-price-box">
+            <span class="price-current" id="detailPrice">Rp 2.500</span>
+            <span class="price-old hidden" id="detailOldPrice"></span>
+            <span class="price-unit" id="detailUnit">/ pcs</span>
+          </div>
+
+          <p class="detail-desc" id="detailDesc"></p>
+
+          <div class="detail-specs" id="detailSpecs"></div>
+
+          <div class="detail-demo-wrap hidden" id="detailDemoWrap">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="detailDemoLink">
+              ↗ Buka Link Preview / Demo Live
+            </a>
+          </div>
+
+          <!-- Order Builder -->
+          <div class="order-box">
+            <h4>Pesan Cepat via WhatsApp</h4>
+            <div class="form-group" id="detailPackagesGroup">
+              <label for="orderPackageSelect">Pilih Paket / Varian</label>
+              <select id="orderPackageSelect" class="form-select"></select>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="orderQtyInput">Jumlah Pesanan</label>
+                <input type="number" id="orderQtyInput" class="form-input" min="1" value="100" />
+              </div>
+              <div class="form-group">
+                <label for="orderCustomerInput">Nama Anda</label>
+                <input type="text" id="orderCustomerInput" class="form-input" placeholder="Mis. Rina / Budi" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="orderNotesInput">Catatan Tambahan (Opsional)</label>
+              <input type="text" id="orderNotesInput" class="form-input" placeholder="Mis. Acara tgl 12 Mei, ganti warna gold..." />
+            </div>
+
+            <div class="order-estimate">
+              <span>Estimasi Total:</span>
+              <strong id="orderEstimateTotal">Rp 0</strong>
+            </div>
+
+            <div class="order-cta-row">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block" id="detailOrderWaBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.19-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.24-8.25m-3.42 4.41c-.2 0-.52.08-.79.38-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.09 3.2 5.08 4.48.71.3 1.27.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51z"/></svg>
+                <span>Order Sekarang via WhatsApp</span>
+              </a>
+              <button type="button" class="btn btn-outline btn-icon" id="copyCatalogLinkBtn" title="Salin teks info katalog">📋</button>
+            </div>
+          </div>
+
+          <div class="detail-admin-quick hidden" id="detailAdminQuick">
+            <button type="button" class="btn btn-sm btn-outline" id="detailEditBtn">✎ Edit Katalog Ini</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Lightbox Zoom -->
+  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Perbesar Gambar Mockup">
+    <div class="lightbox-wrap">
+      <button type="button" class="modal-close lightbox-close" data-close="lightboxModal" aria-label="Tutup">✕</button>
+      <img id="lightboxImg" src="" alt="Mockup Ukuran Penuh" />
+    </div>
+  </div>
+
+  <!-- MODAL 3: Admin Login -->
+  <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal modal-sm">
+      <button type="button" class="modal-close" data-close="loginModal" aria-label="Tutup">✕</button>
+      <div class="login-header">
+        <div class="login-icon">🔐</div>
+        <h3 id="loginModalTitle">Login Admin Katalog</h3>
+        <p>Masuk untuk menambah, mengedit harga, mengubah mockup, dan mengatur link WhatsApp.</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" class="form-input" placeholder="admin" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="••••••" required autocomplete="current-password" />
+        </div>
+        <div class="login-error hidden" id="loginErrorMsg">Username atau password salah.</div>
+        <button type="submit" class="btn btn-primary btn-block">Masuk sebagai Admin</button>
+      </form>
+
+      <div class="login-default-note" id="defaultCredsHint">
+        <span>Akun bawaan: <code>admin</code> / <code>admin123</code> (ubah di Pengaturan Admin).</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Add / Edit Catalog Item -->
+  <div class="modal-backdrop hidden" id="catalogFormModal" role="dialog" aria-modal="true" aria-labelledby="catalogFormTitle">
+    <div class="modal modal-lg">
+      <button type="button" class="modal-close" data-close="catalogFormModal" aria-label="Tutup">✕</button>
+      <div class="modal-header-bar">
+        <h3 id="catalogFormTitle">Tambah Katalog Undangan</h3>
+      </div>
+
+      <form id="catalogItemForm" class="catalog-form">
+        <input type="hidden" id="editItemId" />
+
+        <!-- Mockup Images Upload -->
+        <div class="form-section">
+          <label class="section-label">Foto / Gambar Mockup Undangan <span class="req">*</span></label>
+          <div class="dropzone" id="mockupDropzone">
+            <input type="file" id="mockupFileInput" accept="image/*" multiple hidden />
+            <div class="dropzone-content">
+              <strong>Klik untuk pilih foto mockup</strong> atau seret gambar ke sini
+              <span>Mendukung JPG, PNG, WebP (Otomatis dikompres agar ringan & bisa upload banyak mockup sekaligus)</span>
+            </div>
+          </div>
+
+          <div class="url-add-row">
+            <input type="url" id="mockupUrlInput" class="form-input" placeholder="Atau tempel URL gambar mockup (https://...)" />
+            <button type="button" class="btn btn-outline btn-sm" id="addMockupUrlBtn">+ Tambah URL</button>
+          </div>
+
+          <div class="mockup-preview-list" id="mockupPreviewList">
+            <!-- Thumbnails of uploaded/added mockups -->
+          </div>
+        </div>
+
+        <!-- Basic Info -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="itemCode">Kode Undangan <span class="req">*</span></label>
+            <input type="text" id="itemCode" class="form-input" placeholder="Contoh: UND-007" required />
+          </div>
+          <div class="form-group">
+            <label for="itemName">Nama / Judul Desain <span class="req">*</span></label>
+            <input type="text" id="itemName" class="form-input" placeholder="Contoh: Royal Javanese Gold" required />
+          </div>
+          <div class="form-group">
+            <label for="itemCategory">Kategori <span class="req">*</span></label>
+            <input type="text" id="itemCategory" class="form-input" list="categorySuggestions" placeholder="Contoh: Pernikahan Elegan" required />
+            <datalist id="categorySuggestions">
+              <option value="Pernikahan Elegan"></option>
+              <option value="Minimalis Modern"></option>
+              <option value="Adat & Tradisional"></option>
+              <option value="Floral & Rustic"></option>
+              <option value="Undangan Digital"></option>
+              <option value="Khitanan & Ulang Tahun"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="itemBadge">Label / Badge (Opsional)</label>
+            <select id="itemBadge" class="form-select">
+              <option value="">Tanpa Label</option>
+              <option value="Terlaris">Terlaris</option>
+              <option value="Baru">Baru</option>
+              <option value="Promo">Promo</option>
+              <option value="Eksklusif">Eksklusif</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="form-grid form-grid-4">
+          <div class="form-group">
+            <label for="itemPrice">Harga Utama (Rp) <span class="req">*</span></label>
+            <input type="number" id="itemPrice" class="form-input" min="0" placeholder="2500" required />
+          </div>
+          <div class="form-group">
+            <label for="itemOldPrice">Harga Coret / Lama (Rp)</label>
+            <input type="number" id="itemOldPrice" class="form-input" min="0" placeholder="3500" />
+          </div>
+          <div class="form-group">
+            <label for="itemUnit">Satuan</label>
+            <input type="text" id="itemUnit" class="form-input" value="pcs" placeholder="pcs / paket" />
+          </div>
+          <div class="form-group">
+            <label for="itemMinOrder">Minimal Order</label>
+            <input type="number" id="itemMinOrder" class="form-input" min="1" value="100" />
+          </div>
+        </div>
+
+        <!-- Specs & Description -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="itemMaterial">Bahan / Jenis</label>
+            <input type="text" id="itemMaterial" class="form-input" placeholder="Mis. Jasmine Paper 250gsm / Web HTML5" />
+          </div>
+          <div class="form-group">
+            <label for="itemSize">Ukuran / Durasi</label>
+            <input type="text" id="itemSize" class="form-input" placeholder="Mis. 15 x 20 cm (Lipat 2)" />
+          </div>
+          <div class="form-group">
+            <label for="itemFinishing">Finishing / Fitur</label>
+            <input type="text" id="itemFinishing" class="form-input" placeholder="Mis. Foil Emas, Amplop, Plastik OPP" />
+          </div>
+          <div class="form-group">
+            <label for="itemLeadTime">Estimasi Pengerjaan</label>
+            <input type="text" id="itemLeadTime" class="form-input" placeholder="Mis. 5 - 7 hari kerja" />
+          </div>
+          <div class="form-group">
+            <label for="itemDemoUrl">Link Preview / Demo (Opsional)</label>
+            <input type="url" id="itemDemoUrl" class="form-input" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label for="itemWaOverride">Nomor WA Khusus Item Ini (Opsional)</label>
+            <input type="text" id="itemWaOverride" class="form-input" placeholder="Kosongkan untuk pakai WA toko utama" />
+          </div>
+          <div class="form-group full-width">
+            <label for="itemDesc">Deskripsi Katalog</label>
+            <textarea id="itemDesc" class="form-textarea" rows="3" placeholder="Jelaskan keunggulan desain, kelengkapan bonus (denah, kartu ucapan, label nama), dll."></textarea>
+          </div>
+        </div>
+
+        <!-- Custom Packages / Tiers -->
+        <div class="form-section">
+          <div class="section-header-row">
+            <label class="section-label">Paket / Opsi Harga Tambahan (Opsional)</label>
+            <button type="button" class="btn btn-xs btn-outline" id="addPackageRowBtn">+ Tambah Varian Paket</button>
+          </div>
+          <div id="packageRowsContainer" class="package-rows">
+            <!-- Dynamic package rows -->
+          </div>
+        </div>
+
+        <div class="form-check-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="itemActive" checked />
+            <span>Tampilkan di katalog publik (Aktif)</span>
+          </label>
+        </div>
+
+        <div class="modal-footer-bar">
+          <button type="button" class="btn btn-outline" data-close="catalogFormModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="saveCatalogBtn">Simpan Katalog</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
